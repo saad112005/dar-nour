@@ -44,9 +44,15 @@
 ## 6. Qualité
 - [x] `npm run lint` et `npm run build` sans erreur après chaque étape
 
+## 6 bis. Séparation front / back (demande du client)
+- [x] `back/` : API Express 5 + Prisma + MongoDB (routes catalog, users, cart, orders, admin)
+- [x] `front/` : Next.js + 3D, données via le back (proxy `/api/*` + client serveur)
+- [x] Session Auth.js partagée : le back déchiffre le cookie JWT (même AUTH_SECRET)
+- [x] helmet + limitation de débit sur l'inscription
+
 ## 7. Déploiement
 - [x] Repo GitHub public
-- [ ] Projet Vercel + variables d'environnement
+- [ ] 2 projets Vercel (front + back) + variables d'environnement
 - [ ] Base de production : `prisma db push` + seed
 - [ ] `vercel --prod` → URL finale
 - [ ] Vérification en ligne : pages, API, connexion, commande
