@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { forbidden, unauthorized } from "@/lib/api";
 
@@ -25,5 +26,13 @@ export async function requireUser(): Promise<SessionUser> {
 export async function requireAdmin(): Promise<SessionUser> {
   const user = await requireUser();
   if (user.role !== "ADMIN") throw forbidden();
+  return user;
+}
+
+/** Pour les pages admin : redirige si non connecté / non admin (chaque page se protège elle-même). */
+export async function requireAdminPage(callbackUrl = "/admin"): Promise<SessionUser> {
+  const user = await getSessionUser();
+  if (!user) redirect(`/connexion?callbackUrl=${encodeURIComponent(callbackUrl)}`);
+  if (user.role !== "ADMIN") redirect("/compte");
   return user;
 }

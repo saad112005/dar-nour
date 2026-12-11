@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 
 export const orderInclude = {
@@ -14,7 +15,8 @@ export const orderInclude = {
   },
 } as const;
 
-export function listUserOrders(userId: string) {
+export async function listUserOrders(userId: string) {
+  await connection();
   return prisma.order.findMany({
     where: { userId },
     orderBy: { createdAt: "desc" },
@@ -22,7 +24,8 @@ export function listUserOrders(userId: string) {
   });
 }
 
-export function getUserOrder(userId: string, id: string) {
+export async function getUserOrder(userId: string, id: string) {
+  await connection();
   return prisma.order.findFirst({ where: { id, userId }, include: orderInclude });
 }
 

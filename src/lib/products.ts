@@ -1,4 +1,5 @@
 import type { Prisma } from "@prisma/client";
+import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 import type { ProductQuery } from "@/lib/validation";
 
@@ -21,6 +22,7 @@ export const productListSelect = {
 export type ProductListItem = Prisma.ProductGetPayload<{ select: typeof productListSelect }>;
 
 export async function listProducts(query: ProductQuery): Promise<ProductListItem[]> {
+  await connection(); // données fraîches : rendu à la requête, jamais pendant le build
   const where: Prisma.ProductWhereInput = { published: true };
 
   if (query.category) where.category = { slug: query.category };
@@ -52,6 +54,7 @@ export async function listProducts(query: ProductQuery): Promise<ProductListItem
 }
 
 export async function getProductBySlug(slug: string) {
+  await connection();
   return prisma.product.findFirst({
     where: { slug, published: true },
     include: {
@@ -63,6 +66,7 @@ export async function getProductBySlug(slug: string) {
 export type ProductDetail = NonNullable<Awaited<ReturnType<typeof getProductBySlug>>>;
 
 export async function listCategories() {
+  await connection();
   return prisma.category.findMany({
     orderBy: { name: "asc" },
     select: { id: true, name: true, slug: true, description: true, _count: { select: { products: true } } },
@@ -70,6 +74,7 @@ export async function listCategories() {
 }
 
 export async function getFeaturedProducts(limit = 4) {
+  await connection();
   return prisma.product.findMany({
     where: { published: true, featured: true },
     take: limit,
