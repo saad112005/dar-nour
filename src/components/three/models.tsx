@@ -90,8 +90,8 @@ function Lantern({ color, accent, style, lit = true, hanging = false, shadowMapS
   const glassMat = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: accent, emissive: new THREE.Color(accent), emissiveIntensity: 0.45,
-        transparent: true, opacity: 0.32, side: THREE.BackSide, depthWrite: false, roughness: 0.2,
+        color: accent, emissive: new THREE.Color(accent), emissiveIntensity: 1.1,
+        transparent: true, opacity: 0.45, side: THREE.BackSide, depthWrite: false, roughness: 0.2,
       }),
     [], // eslint-disable-line react-hooks/exhaustive-deps
   );

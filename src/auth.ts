@@ -23,7 +23,7 @@ declare module "@auth/core/jwt" {
 }
 
 // Hash factice : on compare toujours, même si l'e-mail n'existe pas (temps de réponse constant)
-const DUMMY_HASH = bcrypt.hashSync("dar-nour-timing-guard", 10);
+const DUMMY_HASH = "$2b$10$Mud8NvEsEXAcNeIYx/CLuuy6ozPUq.AiLf01dJZgbuCOtYgNxbpG6";
 
 class InvalidCredentials extends CredentialsSignin {
   code = "invalid_credentials";

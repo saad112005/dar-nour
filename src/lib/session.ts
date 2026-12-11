@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { auth } from "@/auth";
 import { forbidden, unauthorized } from "@/lib/api";
 
@@ -10,6 +11,7 @@ export type SessionUser = {
 };
 
 export async function getSessionUser(): Promise<SessionUser | null> {
+  await connection(); // lecture de session = rendu à la requête
   const session = await auth();
   if (!session?.user?.id) return null;
   return session.user as SessionUser;

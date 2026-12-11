@@ -15,7 +15,7 @@ type Props = { color: string; accent: string; onReady?: () => void };
 
 function Room() {
   const mat = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: "#1a2740", roughness: 0.92, metalness: 0, envMapIntensity: 0.15 }),
+    () => new THREE.MeshStandardMaterial({ color: "#3a4560", roughness: 0.95, metalness: 0, envMapIntensity: 0.05 }),
     [],
   );
   return (
@@ -53,7 +53,7 @@ function SwayingLantern({ color, accent, shadowMapSize }: { color: string; accen
     <group ref={pivot} position={[0.9, 2.55, 0]}>
       <group ref={spin} position={[0, -2.55, 0]}>
         <group position={[0, -0.35, 0]} scale={1.15}>
-          <ProductModel model3d="lantern" color={color} accent={accent} hanging lit shadowMapSize={shadowMapSize} lightIntensity={3.4} />
+          <ProductModel model3d="lantern" color={color} accent={accent} hanging lit shadowMapSize={shadowMapSize} lightIntensity={9} />
         </group>
       </group>
     </group>
@@ -66,7 +66,7 @@ export default function HeroScene({ color, accent, onReady }: Props) {
 
   return (
     <Canvas
-      shadows
+      shadows="percentage"
       dpr={dpr}
       camera={{ position: isMobile ? [0.9, 0.35, 5.6] : [0, 0.3, 4.6], fov: 38 }}
       gl={{ antialias: true, powerPreference: "high-performance" }}
@@ -80,8 +80,8 @@ export default function HeroScene({ color, accent, onReady }: Props) {
       <AdaptiveDpr pixelated={false} />
       <color attach="background" args={["#0b1524"]} />
       <fog attach="fog" args={["#0b1524", 5, 12]} />
-      <ambientLight intensity={0.12} color="#9fb3e0" />
-      <hemisphereLight args={["#2b3c66", "#0b1524", 0.35]} />
+      <ambientLight intensity={0.05} color="#9fb3e0" />
+      <hemisphereLight args={["#2b3c66", "#0b1524", 0.18]} />
       <StudioEnvironment intensity={0.9} />
       <Room />
       <SwayingLantern color={color} accent={accent} shadowMapSize={isMobile ? 512 : 1024} />

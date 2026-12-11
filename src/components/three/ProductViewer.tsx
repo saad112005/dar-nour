@@ -21,13 +21,13 @@ export default function ProductViewer({ model3d, color, accent, onReady }: Props
   const isLantern = kind === "lantern";
 
   // Cadrage selon la forme de l'objet
-  const target: [number, number, number] = [0, flat ? 0.05 : h * 0.45, 0];
-  const distance = flat ? 2.3 : Math.max(2.2, h * 2.6);
+  const target: [number, number, number] = [0, flat ? 0.05 : h * (isLantern ? 0.38 : 0.45), 0];
+  const distance = flat ? 2.3 : isLantern ? Math.max(2.4, h * 2.05) : Math.max(2.2, h * 2.6);
   const camera: [number, number, number] = flat ? [0, 1.5, distance * 0.75] : [0.4, h * 0.7, distance];
 
   return (
     <Canvas
-      shadows
+      shadows="percentage"
       dpr={dpr}
       camera={{ position: camera, fov: 35 }}
       gl={{ antialias: true, preserveDrawingBuffer: false }}
